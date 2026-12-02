@@ -22,6 +22,10 @@ use Illuminate\Support\Carbon;
  * @property Carbon $visit_at
  * @property string|null $contact
  * @property string|null $message
+ * @property-read string $purpose_label
+ * @property-read string $visit_at_input
+ * @property-read string $visit_at_label
+ * @property-read int $total_people
  */
 class Guest extends Model
 {
@@ -94,6 +98,8 @@ class Guest extends Model
 
     /**
      * Label tujuan siap tampil (termasuk teks "Lainnya").
+     *
+     * @return Attribute<string, never>
      */
     protected function purposeLabel(): Attribute
     {
@@ -108,6 +114,8 @@ class Guest extends Model
 
     /**
      * Nilai siap pakai untuk input datetime-local pada form edit.
+     *
+     * @return Attribute<string, never>
      */
     protected function visitAtInput(): Attribute
     {
@@ -116,6 +124,8 @@ class Guest extends Model
 
     /**
      * Tanggal kunjungan yang sudah diformat untuk ditampilkan.
+     *
+     * @return Attribute<string, never>
      */
     protected function visitAtLabel(): Attribute
     {
@@ -124,6 +134,8 @@ class Guest extends Model
 
     /**
      * Total orang: tamu utama + seluruh peserta rombongan.
+     *
+     * @return Attribute<int, never>
      */
     protected function totalPeople(): Attribute
     {
@@ -146,7 +158,7 @@ class Guest extends Model
     {
         $query
             ->when(filled($filters['q'] ?? null), function (Builder $query) use ($filters): void {
-                $term = '%'.trim((string) $filters['q']).'%';
+                $term = '%'.trim((string) ($filters['q'] ?? '')).'%';
 
                 $query->where(function (Builder $query) use ($term): void {
                     $query->where('name', 'like', $term)
@@ -155,13 +167,13 @@ class Guest extends Model
                 });
             })
             ->when(filled($filters['date'] ?? null), function (Builder $query) use ($filters): void {
-                $query->whereDate('visit_at', $filters['date']);
+                $query->whereDate('visit_at', $filters['date'] ?? null);
             })
             ->when(filled($filters['purpose'] ?? null), function (Builder $query) use ($filters): void {
-                $query->where('purpose', $filters['purpose']);
+                $query->where('purpose', $filters['purpose'] ?? null);
             })
             ->when(filled($filters['meeting_with'] ?? null), function (Builder $query) use ($filters): void {
-                $query->where('meeting_with', $filters['meeting_with']);
+                $query->where('meeting_with', $filters['meeting_with'] ?? null);
             });
     }
 }

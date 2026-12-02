@@ -94,45 +94,47 @@ class GuestController extends Controller
         return response()->streamDownload(function () use ($filters): void {
             $handle = fopen('php://output', 'w');
 
-            // BOM + pemisah ";" agar rapi saat dibuka di Excel versi Indonesia.
-            fwrite($handle, "\xEF\xBB\xBF");
-            fputcsv($handle, [
-                'No',
-                'Waktu Kunjungan',
-                'Nama',
-                'Instansi',
-                'Bertemu Dengan',
-                'Jumlah Orang',
-                'Peserta',
-                'Tujuan',
-                'Kontak',
-                'Pesan',
-            ], ';');
+            if ($handle !== false) {
+                // BOM + pemisah ";" agar rapi saat dibuka di Excel versi Indonesia.
+                fwrite($handle, "\xEF\xBB\xBF");
+                fputcsv($handle, [
+                    'No',
+                    'Waktu Kunjungan',
+                    'Nama',
+                    'Instansi',
+                    'Bertemu Dengan',
+                    'Jumlah Orang',
+                    'Peserta',
+                    'Tujuan',
+                    'Kontak',
+                    'Pesan',
+                ], ';');
 
-            $number = 1;
+                $number = 1;
 
-            Guest::query()
-                ->with('participants')
-                ->filter($filters)
-                ->orderByDesc('visit_at')
-                ->orderByDesc('id')
-                ->lazy(200)
-                ->each(function (Guest $guest) use ($handle, &$number): void {
-                    fputcsv($handle, [
-                        $number++,
-                        $guest->visit_at->format('d/m/Y H:i'),
-                        $this->csvSafe($guest->name),
-                        $this->csvSafe($guest->institution),
-                        $this->csvSafe($guest->meeting_with),
-                        $guest->total_people,
-                        $this->csvSafe($guest->participants->pluck('name')->implode(', ')),
-                        $this->csvSafe($guest->purpose_label),
-                        $this->csvSafe((string) $guest->contact),
-                        $this->csvSafe((string) $guest->message),
-                    ], ';');
-                });
+                Guest::query()
+                    ->with('participants')
+                    ->filter($filters)
+                    ->orderByDesc('visit_at')
+                    ->orderByDesc('id')
+                    ->lazy(200)
+                    ->each(function (Guest $guest) use ($handle, &$number): void {
+                        fputcsv($handle, [
+                            $number++,
+                            $guest->visit_at->format('d/m/Y H:i'),
+                            $this->csvSafe($guest->name),
+                            $this->csvSafe($guest->institution),
+                            $this->csvSafe($guest->meeting_with),
+                            $guest->total_people,
+                            $this->csvSafe($guest->participants->pluck('name')->implode(', ')),
+                            $this->csvSafe($guest->purpose_label),
+                            $this->csvSafe((string) $guest->contact),
+                            $this->csvSafe((string) $guest->message),
+                        ], ';');
+                    });
 
-            fclose($handle);
+                fclose($handle);
+            }
         }, $filename, [
             'Content-Type' => 'text/csv; charset=UTF-8',
         ]);
