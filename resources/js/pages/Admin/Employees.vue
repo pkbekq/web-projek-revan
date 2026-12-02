@@ -134,8 +134,7 @@ function confirmDelete(): void {
                     Orang yang Dituju
                 </h1>
                 <p class="text-sm text-muted-foreground">
-                    Daftar pegawai yang muncul sebagai saran pada formulir
-                    tamu.
+                    Daftar pegawai yang muncul sebagai saran pada formulir tamu.
                 </p>
             </div>
             <Button class="gap-2" @click="openCreate">

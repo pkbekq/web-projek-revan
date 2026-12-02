@@ -79,11 +79,15 @@ watch(
 );
 
 function applyFilters(): void {
-    router.get('/admin/tamu', { ...filters }, {
-        preserveState: true,
-        preserveScroll: true,
-        replace: true,
-    });
+    router.get(
+        '/admin/tamu',
+        { ...filters },
+        {
+            preserveState: true,
+            preserveScroll: true,
+            replace: true,
+        },
+    );
 }
 
 function resetFilters(): void {
@@ -111,7 +115,8 @@ const exportUrl = computed(
         `/admin/tamu/export${filterQuery.value ? `?${filterQuery.value}` : ''}`,
 );
 const printUrl = computed(
-    () => `/admin/tamu/cetak${filterQuery.value ? `?${filterQuery.value}` : ''}`,
+    () =>
+        `/admin/tamu/cetak${filterQuery.value ? `?${filterQuery.value}` : ''}`,
 );
 
 const pageLinks = computed(() =>
@@ -152,9 +157,7 @@ const editForm = useForm({
 const editTotalPeople = computed(
     () => 1 + editForm.participants.filter((name) => name.trim() !== '').length,
 );
-const editIsOtherPurpose = computed(
-    () => editForm.purpose === 'lainnya',
-);
+const editIsOtherPurpose = computed(() => editForm.purpose === 'lainnya');
 
 function openEdit(guest: GuestRow): void {
     detailOpen.value = false;
@@ -410,7 +413,9 @@ const textareaClass =
                                         <p
                                             class="truncate text-xs text-muted-foreground"
                                         >
-                                            {{ guest.contact || 'Tanpa kontak' }}
+                                            {{
+                                                guest.contact || 'Tanpa kontak'
+                                            }}
                                         </p>
                                     </div>
                                 </div>
@@ -589,8 +594,12 @@ const textareaClass =
                         <dt class="text-xs text-muted-foreground">
                             Tanggal kunjungan
                         </dt>
-                        <dd class="mt-0.5 flex items-center gap-1.5 font-medium">
-                            <CalendarDays class="size-3.5 text-muted-foreground" />
+                        <dd
+                            class="mt-0.5 flex items-center gap-1.5 font-medium"
+                        >
+                            <CalendarDays
+                                class="size-3.5 text-muted-foreground"
+                            />
                             {{ detailGuest.visit_at_label }}
                         </dd>
                     </div>
@@ -635,9 +644,7 @@ const textareaClass =
                 </div>
 
                 <div>
-                    <p class="text-xs text-muted-foreground">
-                        Pesan / catatan
-                    </p>
+                    <p class="text-xs text-muted-foreground">Pesan / catatan</p>
                     <p
                         class="mt-1 rounded-lg border border-border/70 bg-muted/40 p-3 whitespace-pre-line"
                     >

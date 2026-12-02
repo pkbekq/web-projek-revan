@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import { Link, router, usePage } from '@inertiajs/vue3';
-import {
-    ClipboardList,
-    ExternalLink,
-    LogOut,
-    UserRoundCog,
-} from '@lucide/vue';
+import { ClipboardList, ExternalLink, LogOut, UserRoundCog } from '@lucide/vue';
 import { computed } from 'vue';
 import { Button } from '@/components/ui/button';
 import { Toaster } from '@/components/ui/sonner';
@@ -42,7 +37,11 @@ function logout(): void {
                 class="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 sm:px-6"
             >
                 <Link href="/admin/tamu" class="flex items-center gap-2.5">
-                    <img src="/images/logo.png" alt="Logo instansi" class="size-10 rounded-xl object-contain" />
+                    <img
+                        src="/images/logo.png"
+                        alt="Logo instansi"
+                        class="size-10 rounded-xl object-contain"
+                    />
 
                     <span class="leading-tight">
                         <span class="block text-sm font-semibold">

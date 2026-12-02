@@ -83,12 +83,18 @@ function submit(): void {
     <div
         class="flex min-h-svh flex-col bg-gradient-to-b from-muted/70 via-background to-background"
     >
-        <header class="border-b border-border/70 bg-background/80 backdrop-blur">
+        <header
+            class="border-b border-border/70 bg-background/80 backdrop-blur"
+        >
             <div
                 class="mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 py-4 sm:px-6"
             >
                 <div class="flex items-center gap-3">
-                    <img src="/images/logo.png" alt="Logo instansi" class="size-10 rounded-xl object-contain" />
+                    <img
+                        src="/images/logo.png"
+                        alt="Logo instansi"
+                        class="size-10 rounded-xl object-contain"
+                    />
                     <div class="leading-tight">
                         <p class="text-base font-semibold tracking-tight">
                             Buku Tamu Digital
@@ -107,7 +113,9 @@ function submit(): void {
             </div>
         </header>
 
-        <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
+        <main
+            class="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6 sm:py-10"
+        >
             <div class="mb-6 space-y-2">
                 <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">
                     Formulir Kunjungan
@@ -223,8 +231,7 @@ function submit(): void {
                                 </option>
                             </datalist>
                             <p class="text-xs text-muted-foreground">
-                                Mulai mengetik nama untuk melihat saran
-                                pegawai.
+                                Mulai mengetik nama untuk melihat saran pegawai.
                             </p>
                             <InputError :message="form.errors.meeting_with" />
                         </div>
@@ -255,10 +262,7 @@ function submit(): void {
                         </span>
                     </div>
 
-                    <div
-                        v-if="form.participants.length > 0"
-                        class="space-y-3"
-                    >
+                    <div v-if="form.participants.length > 0" class="space-y-3">
                         <div
                             v-for="(participant, index) in form.participants"
                             :key="index"
@@ -295,8 +299,8 @@ function submit(): void {
                     </div>
 
                     <p v-else class="mb-3 text-sm text-muted-foreground">
-                        Belum ada peserta. Kunjungan tanpa rombongan tidak
-                        perlu menambah peserta.
+                        Belum ada peserta. Kunjungan tanpa rombongan tidak perlu
+                        menambah peserta.
                     </p>
 
                     <Button
@@ -375,7 +379,10 @@ function submit(): void {
                             <InputError :message="form.errors.purpose" />
                         </div>
 
-                        <div v-if="isOtherPurpose" class="grid gap-2 sm:col-span-2">
+                        <div
+                            v-if="isOtherPurpose"
+                            class="grid gap-2 sm:col-span-2"
+                        >
                             <Label for="purpose_other">
                                 Sebutkan tujuan lainnya
                                 <span class="text-destructive">*</span>
@@ -395,7 +402,9 @@ function submit(): void {
                         <div class="grid gap-2 sm:col-span-2">
                             <Label for="contact">
                                 Nomor HP / email
-                                <span class="text-xs font-normal text-muted-foreground">
+                                <span
+                                    class="text-xs font-normal text-muted-foreground"
+                                >
                                     (opsional)
                                 </span>
                             </Label>
@@ -413,7 +422,9 @@ function submit(): void {
                         <div class="grid gap-2 sm:col-span-2">
                             <Label for="message">
                                 Pesan / catatan
-                                <span class="text-xs font-normal text-muted-foreground">
+                                <span
+                                    class="text-xs font-normal text-muted-foreground"
+                                >
                                     (opsional)
                                 </span>
                             </Label>
@@ -445,7 +456,9 @@ function submit(): void {
                                 : 'Kirim Data Kunjungan'
                         }}
                     </Button>
-                    <p class="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <p
+                        class="flex items-center gap-1.5 text-xs text-muted-foreground"
+                    >
                         <ShieldCheck class="size-3.5" />
                         Data hanya digunakan untuk keperluan kunjungan.
                     </p>

@@ -87,7 +87,9 @@ function print(): void {
             <div class="border-b-2 border-gray-900 pb-4">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                        <p class="text-xs tracking-wide text-gray-500 uppercase">
+                        <p
+                            class="text-xs tracking-wide text-gray-500 uppercase"
+                        >
                             Buku Tamu Digital
                         </p>
                         <h1 class="mt-1 text-xl font-bold">
@@ -114,9 +116,7 @@ function print(): void {
                         <th class="w-24 py-2 pr-2 font-semibold">Waktu</th>
                         <th class="w-40 py-2 pr-2 font-semibold">Nama</th>
                         <th class="w-32 py-2 pr-2 font-semibold">Instansi</th>
-                        <th class="w-28 py-2 pr-2 font-semibold">
-                            Bertemu
-                        </th>
+                        <th class="w-28 py-2 pr-2 font-semibold">Bertemu</th>
                         <th class="w-14 py-2 pr-2 text-center font-semibold">
                             Jml
                         </th>

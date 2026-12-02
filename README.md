@@ -99,12 +99,12 @@ php artisan migrate:fresh --seed
 
 ## Struktur database
 
-| Tabel                | Isi                                                                 |
-| -------------------- | ------------------------------------------------------------------- |
+| Tabel                | Isi                                                                             |
+| -------------------- | ------------------------------------------------------------------------------- |
 | `guests`             | Satu kunjungan: nama, instansi, orang yang dituju, tujuan, waktu, kontak, pesan |
-| `guest_participants` | Peserta/rombongan; `guest_id` → `guests.id` (hapus berantai)         |
-| `employees`          | Daftar pegawai/orang yang dituju (nama, jabatan, status aktif)       |
-| `users`              | Akun petugas; kolom `username` untuk login, kata sandi di-hash       |
+| `guest_participants` | Peserta/rombongan; `guest_id` → `guests.id` (hapus berantai)                    |
+| `employees`          | Daftar pegawai/orang yang dituju (nama, jabatan, status aktif)                  |
+| `users`              | Akun petugas; kolom `username` untuk login, kata sandi di-hash                  |
 
 Relasi `guests.employee_id` menghubungkan kunjungan ke pegawai bila nama yang
 dituju cocok dengan daftar pegawai. Nama yang dituju tetap disimpan di kolom
